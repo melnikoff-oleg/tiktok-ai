@@ -6,7 +6,26 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What This Is
 
-This is a **Claude Workspace Template** — a structured environment designed for working with Claude Code as a powerful agent assistant across sessions. The user will spin up fresh Claude Code sessions repeatedly, using `/prime` at the start of each to load essential context without bloat.
+**TikTok AI** — a tool that helps create viral TikToks by analyzing competitor content. It scrapes competitors' recent videos, flags the outliers (the ones that beat that account's own average), has Gemini watch them and break them down, then has Claude generate new adapted video concepts for a given brand.
+
+Companion page with the full setup walkthrough: https://oleg.ae/claude-tiktok
+
+## How to Run
+
+```bash
+cd app
+npm install
+npm run dev
+# Open http://localhost:3000
+```
+
+**Required environment variables**, in a `.env` file at the project root (NOT inside `app/`; `app/next.config.ts` loads it from the parent directory). Copy `.env.example` to get started.
+
+- `APIFY_API_TOKEN` — Apify TikTok scraper. Note the name: `_TOKEN`, not `_KEY`.
+- `GEMINI_API_KEY` — Google Gemini video analysis
+- `ANTHROPIC_API_KEY` — Claude concept generation (read by the SDK automatically)
+
+It is also a Claude Code workspace: run `/prime` at the start of a session to load context without bloat.
 
 **This file (CLAUDE.md) is the foundation.** It is automatically loaded at the start of every session. Keep it current — it is the single source of truth for how Claude should understand and operate within this workspace.
 
